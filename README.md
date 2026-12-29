@@ -41,7 +41,16 @@ Core characteristics:
 - **Jalali-first scheduling:** all user-facing dates use the Jalali calendar, while storage and comparisons respect the configured timezone (`Asia/Tehran` by default).
 - **Semester-aware schedules:** every program/semester has its own week parity, so overlapping terms can follow different weekly patterns.
 - **Installable PWA experience:** Web App Manifest, Service Worker, and offline fallback page (installation and offline features require HTTPS or localhost in supported browsers).
+- **Terms-first course navigation:** each term opens its own scoped course view with a return link to the terms list, while Courses is no longer a separate primary navigation tab.
+- **Unified Calendar section:** one Calendar primary tab hosts the weekly and monthly Jalali calendar views (plus the existing daily view) selectable from the in-page view switcher.
 - **Responsive Bento Grid interface:** a 12-column layout for desktop, tablet, and mobile down to 320px viewports, with light, dark, and system themes.
+
+## Navigation and User Flow
+
+The primary navigation contains four destinations: Dashboard, Educational Programs (Terms), Calendar, and Settings.
+
+- **Terms and Courses:** The Educational Programs section displays the existing terms list. Each term includes an option to view its courses, opening a term-scoped course list that shows only courses belonging to that term. A back control returns to the terms list, and creating a new course from the scoped view targets the selected term. The existing Courses interface is reused without visual changes.
+- **Calendar:** A single Calendar (**تقویم**) tab opens the existing weekly calendar. Within the Calendar section, an in-page view switcher lets users choose between Weekly (**تقویم هفتگی**) and Monthly (**تقویم ماهانه**) views (along with the existing Daily view) without leaving the section, while preserving the selected term filter and date context.
 
 ## Features
 
@@ -62,11 +71,13 @@ Core characteristics:
 - Active, upcoming, and finished status derived from dates.
 - Overlapping semesters are allowed.
 - Program detail view with courses, term progress, and course management actions.
+- Terms list includes per-term course viewing: opening a term's courses displays only that term's courses with a back link to the Terms list.
 - Edit and delete programs with confirmation and safe cascading cleanup.
 
 ### Courses and Assessments
 
-- Courses belong to a semester and support an optional instructor, location, and online learning URL.
+- Courses belong to a semester and are accessed through their term in the Terms section; creating a course from a term-scoped view assigns it to that term.
+- Courses support an optional instructor, location, and online learning URL.
 - Weekly class sessions with day of week (Saturday–Friday), start/end time, week parity (odd/even/every week), and optional classroom.
 - Multiple quizzes per course with Jalali date, optional time, and notes.
 - One final exam per course with Jalali date and optional time.
@@ -75,7 +86,7 @@ Core characteristics:
 
 ### Jalali Calendars and Dashboard
 
-- **Daily, weekly, and monthly** Jalali calendar views.
+- A single **Calendar** primary navigation section with **weekly and monthly** Jalali views (plus the existing daily view) selected from the in-page view switcher; switching views preserves the selected term filter and date context.
 - Saturday–Friday weekly board with time-slot cards, programme/event colour tones, and previous/next/current-week navigation.
 - Monthly grid with event indicators, a selected-day detail panel, and previous/next/current-month navigation.
 - Parity-aware class occurrence rendering across overlapping semesters.
@@ -102,7 +113,7 @@ Core characteristics:
 - Offline fallback page; cache purge on logout.
 - Light, Dark, and System themes; preferences persist via user settings when signed in.
 - Bento Grid design system with shared tokens for surfaces, typography, controls, cards, badges, modals, skeletons, and empty/error states.
-- Responsive desktop sidebar rail and mobile bottom navigation dock.
+- Responsive desktop sidebar rail and mobile bottom navigation dock with Dashboard, Educational Programs (Terms), Calendar, and Settings as the primary destinations.
 - Persian numerals and Jalali date input components.
 - On-screen empty states, loading skeletons, error banners, and destructive-action confirmations.
 
@@ -218,13 +229,13 @@ The core product has completed its planned implementation phases — authenticat
 | Check | Status |
 |---|---|
 | Backend automated tests | **80 passed** on 2026-12-28 (SQLite test database; PostgreSQL exercised via Docker stack) |
-| Frontend unit tests | **52 passed** in 6 files on 2026-12-28 |
+| Frontend unit tests | **56 passed** in 6 files on 2026-12-29 |
 | Frontend TypeScript type-check | Clean |
 | Frontend production build | Succeeds |
-| Playwright end-to-end tests | **4 passed** against the rebuilt Docker/Nginx stack on `localhost` on 2026-12-26 |
+| Playwright end-to-end tests | **4 passed** against the rebuilt Docker/Nginx stack on `localhost` on 2026-12-29 |
 | Docker Compose stack | Six services verified healthy on 2026-12-26 (PostgreSQL, Redis, backend, Celery worker, Celery Beat, frontend) |
 
-The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, weekly and monthly calendars, dashboard, theme persistence, logout guard, cross-user isolation, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
+The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, term-scoped course viewing and return to Terms, the single Calendar tab with weekly/monthly view switching, dashboard, theme persistence, logout guard, cross-user isolation, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
 
 **Known limitations / items not yet verified:**
 
