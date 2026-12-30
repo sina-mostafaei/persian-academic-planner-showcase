@@ -43,7 +43,7 @@ Core characteristics:
 - **Installable PWA experience:** Web App Manifest, Service Worker, and offline fallback page (installation and offline features require HTTPS or localhost in supported browsers).
 - **Terms-first course navigation:** each term opens its own scoped course view with a return link to the terms list, while Courses is no longer a separate primary navigation tab.
 - **Unified Calendar section:** one Calendar primary tab hosts the weekly and monthly Jalali calendar views (plus the existing daily view) selectable from the in-page view switcher.
-- **Collaborative challenges (چالش ها):** users can create public or private challenges, join open challenges, define progress checkpoints, track individual and participant progress, search by private challenge ID, copy a challenge's private ID, and export challenge progress as CSV.
+- **Collaborative challenges (چالش ها):** users can create public or private challenges, join open challenges, define progress checkpoints, track individual and participant progress, search by private challenge ID, copy a challenge's private ID, and export challenge progress as CSV. The results section heading follows the displayed result — «چالش های عمومی» for the public listing, invalid searches, and cleared searches, and «چالش های خصوصی» only when an exact private-ID search displays a private challenge.
 - **Persistent Student ID:** every account receives a unique read-only Student ID that can be viewed and copied from Settings.
 - **Responsive Bento Grid interface:** a 12-column layout for desktop, tablet, and mobile down to 320px viewports, with light, dark, and system themes.
 
@@ -100,9 +100,9 @@ The primary navigation contains five destinations: Dashboard, Educational Progra
 
 ### Challenges (چالش ها)
 
-- Public listing of eligible public challenges and an independent **چالش های من (My Challenges)** list for challenges created by or joined by the signed-in user.
+- **«چالش های عمومی»** includes upcoming public challenges while registration is open, even before anyone joins. **«چالش های من» (My Challenges)** lists challenges you created or joined and stays unchanged during searches.
 - Explicit visibility choice during creation/editing: **عمومی (Public)** challenges appear in the public listing, while **خصوصی (Private)** challenges are excluded from public listing and general discovery and are discoverable only by their exact private challenge ID.
-- Search by private challenge ID (for example `TRMNT…`) to find a specific challenge; invalid or unknown IDs show the empty state without unrelated results.
+- Search by private challenge ID (for example `TRMNT…`) to find a specific challenge; invalid or unknown IDs show the empty state without unrelated results. When an exact private-ID search displays a private challenge, the results section heading switches to «چالش های خصوصی»; clearing the search or showing public/invalid results restores «چالش های عمومی».
 - Private challenge details display the private ID with an accessible copy button and success/error feedback; non-members who find a private challenge by ID see only its safe summary and must join to unlock checkpoints and participant progress.
 - Create, edit, and delete challenges with title, description, Jalali registration deadline, start/end dates, capacity, visibility, and lifecycle state.
 - Creators automatically join their own challenge and occupy one participant slot.
@@ -188,19 +188,19 @@ All screenshots below were captured from the running application using synthetic
 <table>
   <tr>
     <td width="50%"><img src="assets/screenshots/challenges.png" alt="Challenges page with public listing and My Challenges section" width="100%" /></td>
-    <td width="50%"><img src="assets/screenshots/challenges-search.png" alt="Challenges page filtered by private challenge ID" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenges-search.png" alt="Exact ID search showing one private challenge under «چالش های خصوصی» with a purple visibility badge" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Challenges — public listing and independent My Challenges section</sub></td>
-    <td align="center"><sub>Private challenge ID search — exact ID match</sub></td>
+    <td align="center"><sub>Challenges — public listing («چالش های عمومی») and independent My Challenges section</sub></td>
+    <td align="center"><sub>Private challenge ID search — exact match shows «چالش های خصوصی» and the private result</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/challenge-detail.png" alt="Challenge detail page with visibility badge, private ID copy button, membership status, progress summary, and checkpoints" width="100%" /></td>
-    <td width="50%"><img src="assets/screenshots/challenge-form.png" alt="Edit challenge form with visibility selector, Jalali dates, capacity, and guidance" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenge-detail.png" alt="Private challenge detail page with visibility badge, copyable private ID, membership status, progress summary, and checkpoints" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenge-form.png" alt="Edit challenge form with the visibility selector set to private, Jalali dates, capacity, and guidance" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Challenge detail — visibility, private ID copy, membership, capacity, progress and checkpoints</sub></td>
-    <td align="center"><sub>Challenge form — details, visibility, Jalali date range and capacity</sub></td>
+    <td align="center"><sub>Private challenge detail — visibility badge, copyable ID, membership, capacity, progress and checkpoints</sub></td>
+    <td align="center"><sub>Challenge form — details, explicit public/private visibility, Jalali date range and capacity</sub></td>
   </tr>
 </table>
 
@@ -266,9 +266,9 @@ The core product has completed its planned implementation phases — authenticat
 
 | Check | Status |
 |---|---|
-| Backend automated tests | **107 passed, 12 skipped** on 2026-12-30 (SQLite test profile; PostgreSQL-only tests run separately) |
+| Backend automated tests | **108 passed, 12 skipped** on 2026-12-30 (SQLite test profile; PostgreSQL-only tests run separately) |
 | PostgreSQL integration tests | **12 passed** on 2026-12-30 against a temporary PostgreSQL 15 database using real migrations |
-| Frontend unit tests | **70 passed** in 8 files on 2026-12-30 |
+| Frontend unit tests | **72 passed** in 8 files on 2026-12-30 |
 | Frontend TypeScript type-check | Clean |
 | Frontend production build | Succeeds |
 | Playwright end-to-end tests | **7 passed** on 2026-12-30 against an isolated local backend/preview stack with temporary synthetic data |

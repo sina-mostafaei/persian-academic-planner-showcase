@@ -79,8 +79,9 @@ flowchart TB
 ### Challenges (چالش ها)
 
 - Challenges are collaborative goals with a title, description, Jalali registration deadline, start/end dates, capacity, visibility (public or private), and lifecycle/registration status.
-- A public listing shows only eligible public challenges, while a separate My Challenges view is scoped to the signed-in user. Private challenges are excluded from public listing and general discovery.
+- The public list includes upcoming and ongoing public challenges with open registration. The separate My Challenges list includes the signed-in user’s own and joined challenges, including private ones, and remains independent of search.
 - The create/edit form lets the creator explicitly choose public (**عمومی**) or private (**خصوصی**) visibility. Private challenges are discoverable only by an exact private challenge ID search; public challenge IDs remain normally searchable.
+- The results section heading reflects the displayed results: it shows «چالش های عمومی» for the public listing, invalid searches, cleared searches, and loading/error states, and switches to «چالش های خصوصی» only while an exact private-ID search displays a private challenge.
 - Detail pages display the private challenge ID with an accessible copy action and success/error feedback. For private challenges, the ID, checkpoints, and progress are available only to the creator and active participants; non-members who find a challenge by ID see only the safe summary needed to join.
 - Creators automatically participate in their own challenge and occupy one capacity slot. Other users can join open challenges while capacity remains, leave, and view participants and progress once they are active members.
 - Creators define progress checkpoints and can manage participants, edit the challenge, delete it, and export participant progress as CSV. Active participants can update only their own checkpoint completion state and notes.
