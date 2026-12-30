@@ -10,9 +10,9 @@ The application is deployed as a set of cooperating services:
 
 | Component | Responsibility |
 |---|---|
-| **Web application / PWA** | Persian RTL user interface, Jalali calendar views, forms, client-side routing, server-state caching, service worker, offline fallback page, and push-subscription management. |
-| **Application API** | Authentication, CSRF protection, authorization, validation, and business logic for programs, courses, class sessions, quizzes, final exams, projects, calendars, settings, and notifications. Enforces per-user data isolation on every request. |
-| **Relational database** | PostgreSQL as the single source of truth for user accounts, educational data, notification schedules, and logs. |
+| **Web application / PWA** | Persian RTL user interface, Jalali calendar views, forms, client-side routing, server-state caching, service worker, offline fallback page, and push-subscription management. Includes Settings (with read-only Student ID display/copy) and Challenges (**چالش ها**) pages for listing, search, membership, checkpoints, progress, and CSV export. |
+| **Application API** | Authentication, CSRF protection, authorization, validation, and business logic for programs, courses, class sessions, quizzes, final exams, projects, calendars, settings, notifications, Student ID, and Challenges. Enforces per-user data isolation and challenge creator/participant permissions on every request. |
+| **Relational database** | PostgreSQL as the single source of truth for user accounts, Student IDs, educational data, challenges, challenge participants/checkpoints/progress, notification schedules, and logs. |
 | **Queue / cache** | Redis used by the background job system and for authentication rate limiting. |
 | **Background worker** | Celery worker that dispatches due notifications and performs periodic notification-related maintenance tasks. |
 | **Scheduler** | Celery Beat that triggers recurring background jobs on a fixed schedule. |
@@ -74,6 +74,16 @@ flowchart TB
 - Sessions use short-lived JWT access tokens and rotating refresh tokens delivered as HttpOnly cookies, with CSRF protection on state-changing requests.
 - Refresh tokens are stored hashed on the server and can be revoked per device or across all devices.
 - Data ownership is enforced server-side from the authenticated session; client-supplied user identifiers are never trusted to determine ownership.
+- Each account has a unique, permanent, read-only Student ID assigned automatically. It is displayable and copyable in Settings and is treated as an identifier rather than an authentication secret.
+
+### Challenges (چالش ها)
+
+- Challenges are collaborative goals with a title, description, Jalali registration deadline, start/end dates, capacity, visibility, and lifecycle/registration status.
+- A public listing shows eligible challenges, while a separate My Challenges view is scoped to the signed-in user.
+- Users can search by private challenge ID; this ID is a discovery/display identifier, not an access-control secret.
+- Creators automatically participate in their own challenge and occupy one capacity slot. Other users can join open public challenges while capacity remains, leave, and view participants and progress.
+- Creators define progress checkpoints and can manage participants, edit the challenge, delete it, and export participant progress as CSV. Active participants can update only their own checkpoint completion state and notes.
+- Visibility, membership capacity, ownership, and progress permissions are enforced server-side; the frontend presents Persian RTL pages and validation messages for all challenge states.
 
 ### Notifications
 
@@ -96,4 +106,4 @@ flowchart TB
 
 ## Out of Scope for This Document
 
-This overview does not describe internal business logic, private API contracts, database schema details, notification scheduling algorithms, or deployment credentials. Those details belong to the private source repository.
+This overview does not describe internal business logic, private API contracts, database schema details, notification scheduling algorithms, CSV implementation details, or deployment credentials. Those details belong to the private source repository.

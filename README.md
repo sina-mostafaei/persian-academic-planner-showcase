@@ -10,7 +10,7 @@
 
 ## Project Introduction
 
-**Persian Academic & Learning Planner** is a multi-user, multi-device **Progressive Web Application (PWA)** designed for Persian-speaking students and learners who manage one or more educational programs. It brings educational programs, semesters, courses, weekly class schedules, quizzes, final exams, project deadlines, and optional background reminders into a single Persian interface.
+**Persian Academic & Learning Planner** is a multi-user, multi-device **Progressive Web Application (PWA)** designed for Persian-speaking students and learners who manage one or more educational programs. It brings educational programs, semesters, courses, weekly class schedules, quizzes, final exams, project deadlines, personal Student ID, collaborative **چالش ها (Challenges)** with progress checkpoints, and optional background reminders into a single Persian interface.
 
 The entire user experience is built for Persian with full **right-to-left (RTL)** layout support. Dates are displayed in the **Jalali calendar**, academic weeks run **Saturday through Friday**, and each semester maintains its own independent week parity.
 
@@ -43,14 +43,17 @@ Core characteristics:
 - **Installable PWA experience:** Web App Manifest, Service Worker, and offline fallback page (installation and offline features require HTTPS or localhost in supported browsers).
 - **Terms-first course navigation:** each term opens its own scoped course view with a return link to the terms list, while Courses is no longer a separate primary navigation tab.
 - **Unified Calendar section:** one Calendar primary tab hosts the weekly and monthly Jalali calendar views (plus the existing daily view) selectable from the in-page view switcher.
+- **Collaborative challenges (چالش ها):** users can create and join challenges, define progress checkpoints, track individual and participant progress, search by private challenge ID, and export challenge progress as CSV.
+- **Persistent Student ID:** every account receives a unique read-only Student ID that can be viewed and copied from Settings.
 - **Responsive Bento Grid interface:** a 12-column layout for desktop, tablet, and mobile down to 320px viewports, with light, dark, and system themes.
 
 ## Navigation and User Flow
 
-The primary navigation contains four destinations: Dashboard, Educational Programs (Terms), Calendar, and Settings.
+The primary navigation contains five destinations: Dashboard, Educational Programs (Terms), Calendar, Challenges (چالش ها), and Settings.
 
 - **Terms and Courses:** The Educational Programs section displays the existing terms list. Each term includes an option to view its courses, opening a term-scoped course list that shows only courses belonging to that term. A back control returns to the terms list, and creating a new course from the scoped view targets the selected term. The existing Courses interface is reused without visual changes.
 - **Calendar:** A single Calendar (**تقویم**) tab opens the existing weekly calendar. Within the Calendar section, an in-page view switcher lets users choose between Weekly (**تقویم هفتگی**) and Monthly (**تقویم ماهانه**) views (along with the existing Daily view) without leaving the section, while preserving the selected term filter and date context.
+- **Challenges (چالش ها):** A dedicated Challenges destination provides public challenge discovery, search by private challenge ID, a separate **چالش های من (My Challenges)** list, challenge creation/editing, challenge details, membership actions, progress checkpoints, participant progress, and creator CSV export.
 
 ## Features
 
@@ -62,6 +65,7 @@ The primary navigation contains four destinations: Dashboard, Educational Progra
 - Argon2 password hashing.
 - JWT access/refresh tokens stored in HttpOnly cookies; CSRF double-submit protection on state-changing requests.
 - Login/registration rate limiting.
+- Unique read-only **Student ID** assigned to each account, displayed in Settings with a copy action.
 - Persian validation and error messages.
 
 ### Educational Programs and Semesters
@@ -94,6 +98,17 @@ The primary navigation contains four destinations: Dashboard, Educational Progra
 - Dashboard with current Jalali date, greeting, today's classes, weekly date strip, quick actions, active programs, upcoming deadlines, 30-day event lookahead, and term progress.
 - Filter events by programme/semester.
 
+### Challenges (چالش ها)
+
+- Public listing of eligible challenges and an independent **چالش های من (My Challenges)** list for challenges created by or joined by the signed-in user.
+- Search by private challenge ID (for example `TRMNT…`) to find a specific challenge.
+- Create, edit, and delete challenges with title, description, Jalali registration deadline, start/end dates, capacity, and lifecycle state.
+- Creators automatically join their own challenge and occupy one participant slot.
+- Join public open challenges when capacity is available, leave a challenge, review participants, and let creators remove participants.
+- Creator-defined progress checkpoints; active participants can mark checkpoints complete, edit notes, and view their own progress percentage.
+- Participant progress overview for active members and creator-only CSV export with a Persian filename.
+- Validation and Persian RTL interfaces for challenge listing, search, detail, membership, progress, and form pages.
+
 ### Notifications and Reminders
 
 - Background Web Push architecture using VAPID and Service Workers.
@@ -113,7 +128,7 @@ The primary navigation contains four destinations: Dashboard, Educational Progra
 - Offline fallback page; cache purge on logout.
 - Light, Dark, and System themes; preferences persist via user settings when signed in.
 - Bento Grid design system with shared tokens for surfaces, typography, controls, cards, badges, modals, skeletons, and empty/error states.
-- Responsive desktop sidebar rail and mobile bottom navigation dock with Dashboard, Educational Programs (Terms), Calendar, and Settings as the primary destinations.
+- Responsive desktop sidebar rail and mobile bottom navigation dock with Dashboard, Educational Programs (Terms), Calendar, Challenges (چالش ها), and Settings as the primary destinations.
 - Persian numerals and Jalali date input components.
 - On-screen empty states, loading skeletons, error banners, and destructive-action confirmations.
 
@@ -166,17 +181,38 @@ All screenshots below were captured from the running application using synthetic
   </tr>
 </table>
 
+### Challenges (چالش ها)
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/challenges.png" alt="Challenges page with public listing and My Challenges section" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenges-search.png" alt="Challenges page filtered by private challenge ID" width="100%" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Challenges — public listing and independent My Challenges section</sub></td>
+    <td align="center"><sub>Private challenge ID search — narrowed public listing</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/challenge-detail.png" alt="Challenge detail page with membership status, progress summary, and checkpoints" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenge-form.png" alt="Edit challenge form with Jalali dates, capacity, and guidance" width="100%" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Challenge detail — membership, capacity, progress and checkpoints</sub></td>
+    <td align="center"><sub>Challenge form — details, Jalali date range and capacity</sub></td>
+  </tr>
+</table>
+
 ### Login, Settings, and Mobile Layout
 
 <table>
   <tr>
     <td width="33%"><img src="assets/screenshots/login.png" alt="Persian RTL login page" width="100%" /></td>
-    <td width="33%"><img src="assets/screenshots/settings.png" alt="Settings page with theme and notification controls" width="100%" /></td>
+    <td width="33%"><img src="assets/screenshots/settings.png" alt="Settings page with account details, Student ID, theme, notifications, and sessions" width="100%" /></td>
     <td width="33%"><img src="assets/screenshots/dashboard-mobile.png" alt="Mobile dashboard layout" width="100%" /></td>
   </tr>
   <tr>
     <td align="center"><sub>Login — Persian RTL split layout</sub></td>
-    <td align="center"><sub>Settings — theme, notifications, sessions</sub></td>
+    <td align="center"><sub>Settings — account, Student ID, theme, notifications, sessions</sub></td>
     <td align="center"><sub>Mobile dashboard — bottom navigation dock</sub></td>
   </tr>
 </table>
@@ -214,7 +250,7 @@ At a high level:
 - The **web application** is a Persian RTL React PWA served as static assets. It communicates with the backend through a REST/JSON API.
 - In production, the **frontend and API are exposed from the same origin** behind a TLS-terminating reverse proxy so authentication cookies remain first-party.
 - The **FastAPI backend** enforces authentication, CSRF protection, per-user data isolation, validation, and all business rules.
-- **PostgreSQL** is the single source of truth for users, programs, courses, events, sessions, notification schedules, and logs.
+- **PostgreSQL** is the single source of truth for users, programs, courses, events, sessions, challenges and progress, notification schedules, and logs.
 - **Redis and Celery** handle persistent background scheduling and delivery of due notifications.
 - The **Service Worker** caches only static assets and an offline fallback page. Private application data is not cached for offline use.
 
@@ -222,31 +258,35 @@ See [`docs/ARCHITECTURE_OVERVIEW.md`](docs/ARCHITECTURE_OVERVIEW.md) for a non-c
 
 ## Current Development Status
 
-The core product has completed its planned implementation phases — authentication and accounts, educational domain and Jalali calendar engine, calendars/dashboard/notifications, frontend/PWA/hardening/testing, and a frontend-only Bento Grid redesign.
+The core product has completed its planned implementation phases — authentication and accounts, educational domain and Jalali calendar engine, calendars/dashboard/notifications, frontend/PWA/hardening/testing, a frontend-only Bento Grid redesign, persistent Student ID, and collaborative Challenges (**چالش ها**).
 
 **Verified checks at the time of this publication:**
 
 | Check | Status |
 |---|---|
-| Backend automated tests | **80 passed** on 2026-12-28 (SQLite test database; PostgreSQL exercised via Docker stack) |
-| Frontend unit tests | **56 passed** in 6 files on 2026-12-29 |
+| Backend automated tests | **105 passed, 12 skipped** on 2026-12-30 (SQLite test profile; PostgreSQL-only tests run separately) |
+| PostgreSQL integration tests | **12 passed** on 2026-12-30 against a temporary PostgreSQL 15 database using real migrations |
+| Frontend unit tests | **66 passed** in 8 files on 2026-12-30 |
 | Frontend TypeScript type-check | Clean |
 | Frontend production build | Succeeds |
-| Playwright end-to-end tests | **4 passed** against the rebuilt Docker/Nginx stack on `localhost` on 2026-12-29 |
-| Docker Compose stack | Six services verified healthy on 2026-12-26 (PostgreSQL, Redis, backend, Celery worker, Celery Beat, frontend) |
+| Playwright end-to-end tests | **6 passed** on 2026-12-30 against an isolated local backend/preview stack with temporary synthetic data |
+| Docker Compose stack | Six services verified healthy on 2026-12-30 (PostgreSQL, Redis, backend, Celery worker, Celery Beat, frontend) |
 
-The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, term-scoped course viewing and return to Terms, the single Calendar tab with weekly/monthly view switching, dashboard, theme persistence, logout guard, cross-user isolation, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
+The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, term-scoped course viewing and return to Terms, the single Calendar tab with weekly/monthly view switching, dashboard, theme persistence, logout guard, cross-user isolation, Student ID display/exact copy/responsive behavior, Challenges create/creator participation/checkpoints/progress/CSV export/edit/join/responsive flow, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
 
 **Known limitations / items not yet verified:**
 
 - **Real-device Web Push delivery** to live push services (for example FCM or Apple push services) has not been verified end-to-end. VAPID key handling, subscription flows, schedule generation, Celery dispatch, `pywebpush` attempts, and failure logging were verified using a synthetic subscription.
-- **Backend automated tests use SQLite**; production PostgreSQL behavior was verified through Docker Compose migrations and live API smoke checks rather than the pytest suite.
+- **Student ID and challenge IDs are identifiers, not secrets.** Student ID is read-only and is not yet used for authentication or ownership; private challenge ID search is a discovery aid, and challenge visibility, ownership, capacity, and progress permissions are enforced server-side.
+- **Challenge features cover the web app and API**; background reminders for challenge deadlines are not part of the current challenge implementation.
+- **Default backend automated tests use SQLite**; PostgreSQL behavior is covered by a separate integration suite against temporary PostgreSQL with real migrations. Production deployment and production backup/retention behavior remain separate from local verification.
 - **Failed push attempts are logged but not retried automatically.**
 - **Offline editing is not supported** in v1; the offline capability is limited to a fallback page and static assets.
 - **Automated password recovery is not implemented.** Accounts use username and password only, and there is no email/phone reset flow or self-service recovery.
 - **PWA installation, Service Workers, and Web Push require HTTPS** outside `localhost`. On iOS/iPadOS, Web Push requires the PWA to be added to the Home Screen.
 - **Containers currently run as root** inside Docker; hardening to a non-root runtime user is pending.
 - **Web Push is platform- and browser-dependent**; notification delivery timing and background behavior depend on the device and browser.
+- **Student ID, Challenges, and related database migrations have been verified locally but are not yet deployed to production infrastructure.**
 
 ## Roadmap and Future Plans
 
@@ -255,7 +295,8 @@ The following candidate next steps are derived from the documented limitations o
 - **Validate Web Push on physical devices** across iOS/iPadOS and Android browsers, including installed PWA behavior, notification permissions, and provider responses.
 - **Complete HTTPS production deployment** with a real domain and certificate so Secure cookies, PWA installation, and Web Push can be used outside localhost.
 - **Add an account recovery workflow** for username/password accounts (not currently implemented).
-- **Improve PostgreSQL test coverage** in automated backend tests while keeping the fast SQLite suite for local development.
+- **Expand PostgreSQL-backed integration coverage** for migrations, constraints, and concurrency while keeping the fast SQLite suite for local development.
+- **Prepare and validate production rollout** for the locally verified Student ID and Challenges migrations and features.
 - **Production runtime hardening**, including running containers as non-root users.
 - **Explore optional offline editing** for a future version (explicitly out of scope for v1).
 
