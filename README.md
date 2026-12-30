@@ -43,7 +43,7 @@ Core characteristics:
 - **Installable PWA experience:** Web App Manifest, Service Worker, and offline fallback page (installation and offline features require HTTPS or localhost in supported browsers).
 - **Terms-first course navigation:** each term opens its own scoped course view with a return link to the terms list, while Courses is no longer a separate primary navigation tab.
 - **Unified Calendar section:** one Calendar primary tab hosts the weekly and monthly Jalali calendar views (plus the existing daily view) selectable from the in-page view switcher.
-- **Collaborative challenges (چالش ها):** users can create and join challenges, define progress checkpoints, track individual and participant progress, search by private challenge ID, and export challenge progress as CSV.
+- **Collaborative challenges (چالش ها):** users can create public or private challenges, join open challenges, define progress checkpoints, track individual and participant progress, search by private challenge ID, copy a challenge's private ID, and export challenge progress as CSV.
 - **Persistent Student ID:** every account receives a unique read-only Student ID that can be viewed and copied from Settings.
 - **Responsive Bento Grid interface:** a 12-column layout for desktop, tablet, and mobile down to 320px viewports, with light, dark, and system themes.
 
@@ -53,7 +53,7 @@ The primary navigation contains five destinations: Dashboard, Educational Progra
 
 - **Terms and Courses:** The Educational Programs section displays the existing terms list. Each term includes an option to view its courses, opening a term-scoped course list that shows only courses belonging to that term. A back control returns to the terms list, and creating a new course from the scoped view targets the selected term. The existing Courses interface is reused without visual changes.
 - **Calendar:** A single Calendar (**تقویم**) tab opens the existing weekly calendar. Within the Calendar section, an in-page view switcher lets users choose between Weekly (**تقویم هفتگی**) and Monthly (**تقویم ماهانه**) views (along with the existing Daily view) without leaving the section, while preserving the selected term filter and date context.
-- **Challenges (چالش ها):** A dedicated Challenges destination provides public challenge discovery, search by private challenge ID, a separate **چالش های من (My Challenges)** list, challenge creation/editing, challenge details, membership actions, progress checkpoints, participant progress, and creator CSV export.
+- **Challenges (چالش ها):** A dedicated Challenges destination provides public challenge discovery, exact private challenge ID search, copyable private IDs, a separate **چالش های من (My Challenges)** list, challenge creation/editing with explicit **عمومی/خصوصی** visibility, challenge details, membership actions, progress checkpoints, participant progress, and creator CSV export.
 
 ## Features
 
@@ -100,11 +100,13 @@ The primary navigation contains five destinations: Dashboard, Educational Progra
 
 ### Challenges (چالش ها)
 
-- Public listing of eligible challenges and an independent **چالش های من (My Challenges)** list for challenges created by or joined by the signed-in user.
-- Search by private challenge ID (for example `TRMNT…`) to find a specific challenge.
-- Create, edit, and delete challenges with title, description, Jalali registration deadline, start/end dates, capacity, and lifecycle state.
+- Public listing of eligible public challenges and an independent **چالش های من (My Challenges)** list for challenges created by or joined by the signed-in user.
+- Explicit visibility choice during creation/editing: **عمومی (Public)** challenges appear in the public listing, while **خصوصی (Private)** challenges are excluded from public listing and general discovery and are discoverable only by their exact private challenge ID.
+- Search by private challenge ID (for example `TRMNT…`) to find a specific challenge; invalid or unknown IDs show the empty state without unrelated results.
+- Private challenge details display the private ID with an accessible copy button and success/error feedback; non-members who find a private challenge by ID see only its safe summary and must join to unlock checkpoints and participant progress.
+- Create, edit, and delete challenges with title, description, Jalali registration deadline, start/end dates, capacity, visibility, and lifecycle state.
 - Creators automatically join their own challenge and occupy one participant slot.
-- Join public open challenges when capacity is available, leave a challenge, review participants, and let creators remove participants.
+- Join open challenges when capacity is available, leave a challenge, review participants, and let creators remove participants.
 - Creator-defined progress checkpoints; active participants can mark checkpoints complete, edit notes, and view their own progress percentage.
 - Participant progress overview for active members and creator-only CSV export with a Persian filename.
 - Validation and Persian RTL interfaces for challenge listing, search, detail, membership, progress, and form pages.
@@ -190,15 +192,15 @@ All screenshots below were captured from the running application using synthetic
   </tr>
   <tr>
     <td align="center"><sub>Challenges — public listing and independent My Challenges section</sub></td>
-    <td align="center"><sub>Private challenge ID search — narrowed public listing</sub></td>
+    <td align="center"><sub>Private challenge ID search — exact ID match</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/challenge-detail.png" alt="Challenge detail page with membership status, progress summary, and checkpoints" width="100%" /></td>
-    <td width="50%"><img src="assets/screenshots/challenge-form.png" alt="Edit challenge form with Jalali dates, capacity, and guidance" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenge-detail.png" alt="Challenge detail page with visibility badge, private ID copy button, membership status, progress summary, and checkpoints" width="100%" /></td>
+    <td width="50%"><img src="assets/screenshots/challenge-form.png" alt="Edit challenge form with visibility selector, Jalali dates, capacity, and guidance" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Challenge detail — membership, capacity, progress and checkpoints</sub></td>
-    <td align="center"><sub>Challenge form — details, Jalali date range and capacity</sub></td>
+    <td align="center"><sub>Challenge detail — visibility, private ID copy, membership, capacity, progress and checkpoints</sub></td>
+    <td align="center"><sub>Challenge form — details, visibility, Jalali date range and capacity</sub></td>
   </tr>
 </table>
 
@@ -264,20 +266,20 @@ The core product has completed its planned implementation phases — authenticat
 
 | Check | Status |
 |---|---|
-| Backend automated tests | **105 passed, 12 skipped** on 2026-12-30 (SQLite test profile; PostgreSQL-only tests run separately) |
+| Backend automated tests | **107 passed, 12 skipped** on 2026-12-30 (SQLite test profile; PostgreSQL-only tests run separately) |
 | PostgreSQL integration tests | **12 passed** on 2026-12-30 against a temporary PostgreSQL 15 database using real migrations |
-| Frontend unit tests | **66 passed** in 8 files on 2026-12-30 |
+| Frontend unit tests | **70 passed** in 8 files on 2026-12-30 |
 | Frontend TypeScript type-check | Clean |
 | Frontend production build | Succeeds |
-| Playwright end-to-end tests | **6 passed** on 2026-12-30 against an isolated local backend/preview stack with temporary synthetic data |
+| Playwright end-to-end tests | **7 passed** on 2026-12-30 against an isolated local backend/preview stack with temporary synthetic data |
 | Docker Compose stack | Six services verified healthy on 2026-12-30 (PostgreSQL, Redis, backend, Celery worker, Celery Beat, frontend) |
 
-The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, term-scoped course viewing and return to Terms, the single Calendar tab with weekly/monthly view switching, dashboard, theme persistence, logout guard, cross-user isolation, Student ID display/exact copy/responsive behavior, Challenges create/creator participation/checkpoints/progress/CSV export/edit/join/responsive flow, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
+The E2E suite covers registration/login, program and course management, assessment/session/project CRUD, term-scoped course viewing and return to Terms, the single Calendar tab with weekly/monthly view switching, dashboard, theme persistence, logout guard, cross-user isolation, Student ID display/exact copy/responsive behavior, Challenges create/creator participation/checkpoints/progress/CSV export/edit/join/responsive flow, private visibility creation, private ID copy, exact private ID search and restricted-content protection before joining, public challenge discoverability, PWA manifest/Service Worker/offline fallback, mobile logout cache clearing, system-theme persistence, and responsive RTL layouts at 320/768/1366px with no horizontal overflow.
 
 **Known limitations / items not yet verified:**
 
 - **Real-device Web Push delivery** to live push services (for example FCM or Apple push services) has not been verified end-to-end. VAPID key handling, subscription flows, schedule generation, Celery dispatch, `pywebpush` attempts, and failure logging were verified using a synthetic subscription.
-- **Student ID and challenge IDs are identifiers, not secrets.** Student ID is read-only and is not yet used for authentication or ownership; private challenge ID search is a discovery aid, and challenge visibility, ownership, capacity, and progress permissions are enforced server-side.
+- **Student ID and challenge IDs are identifiers, not authentication secrets.** Student ID is read-only and is not yet used for authentication or ownership; private challenge IDs are exact-match discovery codes, private challenge identifiers and restricted content are hidden from non-members, and challenge visibility, ownership, capacity, and progress permissions are enforced server-side.
 - **Challenge features cover the web app and API**; background reminders for challenge deadlines are not part of the current challenge implementation.
 - **Default backend automated tests use SQLite**; PostgreSQL behavior is covered by a separate integration suite against temporary PostgreSQL with real migrations. Production deployment and production backup/retention behavior remain separate from local verification.
 - **Failed push attempts are logged but not retried automatically.**

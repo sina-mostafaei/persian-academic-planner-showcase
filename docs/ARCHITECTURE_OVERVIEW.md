@@ -10,7 +10,7 @@ The application is deployed as a set of cooperating services:
 
 | Component | Responsibility |
 |---|---|
-| **Web application / PWA** | Persian RTL user interface, Jalali calendar views, forms, client-side routing, server-state caching, service worker, offline fallback page, and push-subscription management. Includes Settings (with read-only Student ID display/copy) and Challenges (**چالش ها**) pages for listing, search, membership, checkpoints, progress, and CSV export. |
+| **Web application / PWA** | Persian RTL user interface, Jalali calendar views, forms, client-side routing, server-state caching, service worker, offline fallback page, and push-subscription management. Includes Settings (with read-only Student ID display/copy) and Challenges (**چالش ها**) pages for listing, visibility-aware search, private ID copy, membership, checkpoints, progress, and CSV export. |
 | **Application API** | Authentication, CSRF protection, authorization, validation, and business logic for programs, courses, class sessions, quizzes, final exams, projects, calendars, settings, notifications, Student ID, and Challenges. Enforces per-user data isolation and challenge creator/participant permissions on every request. |
 | **Relational database** | PostgreSQL as the single source of truth for user accounts, Student IDs, educational data, challenges, challenge participants/checkpoints/progress, notification schedules, and logs. |
 | **Queue / cache** | Redis used by the background job system and for authentication rate limiting. |
@@ -78,12 +78,13 @@ flowchart TB
 
 ### Challenges (چالش ها)
 
-- Challenges are collaborative goals with a title, description, Jalali registration deadline, start/end dates, capacity, visibility, and lifecycle/registration status.
-- A public listing shows eligible challenges, while a separate My Challenges view is scoped to the signed-in user.
-- Users can search by private challenge ID; this ID is a discovery/display identifier, not an access-control secret.
-- Creators automatically participate in their own challenge and occupy one capacity slot. Other users can join open public challenges while capacity remains, leave, and view participants and progress.
+- Challenges are collaborative goals with a title, description, Jalali registration deadline, start/end dates, capacity, visibility (public or private), and lifecycle/registration status.
+- A public listing shows only eligible public challenges, while a separate My Challenges view is scoped to the signed-in user. Private challenges are excluded from public listing and general discovery.
+- The create/edit form lets the creator explicitly choose public (**عمومی**) or private (**خصوصی**) visibility. Private challenges are discoverable only by an exact private challenge ID search; public challenge IDs remain normally searchable.
+- Detail pages display the private challenge ID with an accessible copy action and success/error feedback. For private challenges, the ID, checkpoints, and progress are available only to the creator and active participants; non-members who find a challenge by ID see only the safe summary needed to join.
+- Creators automatically participate in their own challenge and occupy one capacity slot. Other users can join open challenges while capacity remains, leave, and view participants and progress once they are active members.
 - Creators define progress checkpoints and can manage participants, edit the challenge, delete it, and export participant progress as CSV. Active participants can update only their own checkpoint completion state and notes.
-- Visibility, membership capacity, ownership, and progress permissions are enforced server-side; the frontend presents Persian RTL pages and validation messages for all challenge states.
+- Visibility, membership capacity, ownership, restricted-content privacy, and progress permissions are enforced server-side; the frontend presents Persian RTL pages and validation messages for all challenge states.
 
 ### Notifications
 
